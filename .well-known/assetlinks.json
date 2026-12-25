@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vijay.sadhana",
+      "sha256_cert_fingerprints": [
+        "E2:83:D8:B1:23:E8:13:AD:DA:D9:9F:9D:0F:1F:FE:06:5C:01:67:2D:28:EC:10:A0:FF:7B:58:88:56:33:71:47"
+      ]
+    }
+  }
+]
