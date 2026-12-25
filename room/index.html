@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a Sadhana room</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#0f1115; color:#f2f4f8; margin:0; padding:2rem 1.25rem; line-height:1.6; }
+  main { max-width: 32rem; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+  .code { font-size: 3rem; font-weight: 700; letter-spacing: .35rem; margin: 1rem 0; font-family: ui-monospace, monospace; }
+  .label { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color:#9aa4b2; }
+  a.button { display:inline-block; margin-top:1.5rem; padding:.9rem 1.4rem; border-radius:.6rem; background:#2f6bff; color:#fff; text-decoration:none; font-weight:600; }
+  p { margin: .75rem 0; }
+  .muted { color:#9aa4b2; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Join a Sadhana quiz room</h1>
+  <p class="label">Room code</p>
+  <p class="code" id="code" aria-live="polite">----</p>
+  <p>Open Sadhana, choose Play with friends, and enter this code.</p>
+  <a class="button" id="open" href="#">Open Sadhana</a>
+  <p class="muted">If the app does not open, start Sadhana yourself and enter the code above.</p>
+</main>
+<script>
+  (function () {
+    var raw = (location.search.match(/[?&]code=([^&]+)/) || [])[1] || '';
+    var path = location.pathname.replace(/\/+$/, '');
+    var seg = path.substring(path.lastIndexOf('/') + 1);
+    var code = decodeURIComponent(raw || (seg && seg !== 'room' ? seg : '')).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    var codeEl = document.getElementById('code');
+    var openEl = document.getElementById('open');
+    if (code) {
+      codeEl.textContent = code;
+      document.title = 'Join Sadhana room ' + code;
+      openEl.href = 'intent:#Intent;package=com.vijay.sadhana;end';
+    } else {
+      codeEl.textContent = 'No code in this link';
+      openEl.style.display = 'none';
+    }
+  })();
+</script>
+</body>
+</html>
